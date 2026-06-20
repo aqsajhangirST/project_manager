@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM Genius – AI Project Planner & Status Reporter</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand" onclick="showPage('home')">
+        <span class="brand-icon">◆</span>
+        <span class="brand-text">PM Genius</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a>
+        <a href="#" onclick="showPage('planner')" class="nav-link" data-page="planner">Project Planner</a>
+        <a href="#" onclick="showPage('status')" class="nav-link" data-page="status">Status Report</a>
+        <a href="#" onclick="showPage('risk')" class="nav-link" data-page="risk">Risk Assessment</a>
+        <a href="#" onclick="showPage('timesheet')" class="nav-link" data-page="timesheet">Timesheet</a>
+        <a href="#" onclick="showPage('about')" class="nav-link" data-page="about">About</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="showPage('home'); closeMobileMenu()" class="mobile-link">Home</a>
+      <a href="#" onclick="showPage('planner'); closeMobileMenu()" class="mobile-link">Project Planner</a>
+      <a href="#" onclick="showPage('status'); closeMobileMenu()" class="mobile-link">Status Report</a>
+      <a href="#" onclick="showPage('risk'); closeMobileMenu()" class="mobile-link">Risk Assessment</a>
+      <a href="#" onclick="showPage('timesheet'); closeMobileMenu()" class="mobile-link">Timesheet</a>
+      <a href="#" onclick="showPage('about'); closeMobileMenu()" class="mobile-link">About</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HOME PAGE ══════════════════ -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-badge">AI-Powered Project Intelligence</div>
+        <h1 class="hero-title">Plan smarter.<br><span class="gradient-text">Ship faster.</span></h1>
+        <p class="hero-sub">PM Genius turns rough ideas into structured project plans and polished status reports in seconds — no spreadsheets, no guesswork.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="showPage('planner')">Generate a Project Plan</button>
+          <button class="btn btn-ghost" onclick="showPage('status')">Create Status Report</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">5</span><span class="stat-label">AI Tools</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Plans Generated</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free to Use</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="container">
+        <div class="section-label">What PM Genius does</div>
+        <h2 class="section-title">Every tool a project manager needs</h2>
+        <div class="features-grid">
+          <div class="feature-card" onclick="showPage('planner')">
+            <div class="feature-icon">🗂️</div>
+            <h3>AI Project Planner</h3>
+            <p>Input your project details and get a full plan: scope, WBS, timeline, milestones, risks, team roles, and deliverables — instantly.</p>
+            <span class="feature-link">Open Planner →</span>
+          </div>
+          <div class="feature-card" onclick="showPage('status')">
+            <div class="feature-icon">📊</div>
+            <h3>Status Report Generator</h3>
+            <p>Turn bullet-point updates into a professional weekly status report with health indicators and stakeholder-ready recommendations.</p>
+            <span class="feature-link">Generate Report →</span>
+          </div>
+          <div class="feature-card" onclick="showPage('risk')">
+            <div class="feature-icon">⚠️</div>
+            <h3>Risk Assessment</h3>
+            <p>Identify and score project risks across scope, budget, timeline, and team — with a prioritized mitigation roadmap.</p>
+            <span class="feature-link">Assess Risks →</span>
+          </div>
+          <div class="feature-card" onclick="showPage('timesheet')">
+            <div class="feature-icon">🕐</div>
+            <h3>Timesheet Tracker</h3>
+            <p>Log team hours by project and task. Auto-calculates daily, monthly, per-member, and per-project totals — with CSV export.</p>
+            <span class="feature-link">Track Time →</span>
+          </div>
+          <div class="feature-card" onclick="showPage('about')">
+            <div class="feature-icon">◆</div>
+            <h3>Built for PMs</h3>
+            <p>No databases, no logins, no fluff. A fast, offline-capable static tool that lives in your browser and works immediately.</p>
+            <span class="feature-link">Learn More →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="container">
+        <div class="section-label">How it works</div>
+        <h2 class="section-title">From idea to report in three steps</h2>
+        <div class="steps-row">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Fill the form</h3>
+            <p>Enter your project details — name, team size, deadline, budget, and goal.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Generate instantly</h3>
+            <p>PM Genius structures your inputs into a professional, ready-to-use document.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Copy or download</h3>
+            <p>Copy to clipboard or download as a .txt file and share with your team.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════ PLANNER PAGE ══════════════════ -->
+  <div id="page-planner" class="page">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">AI Tool</div>
+        <h1 class="page-title">Project Planner</h1>
+        <p class="page-sub">Fill in your project details and get a complete structured plan in seconds.</p>
+      </div>
+    </div>
+    <div class="container two-col">
+      <div class="form-panel">
+        <div class="card">
+          <h2 class="card-title">Project Details</h2>
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" id="p-name" placeholder="e.g. Customer Portal Redesign" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Project Type</label>
+              <select id="p-type">
+                <option value="">Select type...</option>
+                <option>Software Development</option>
+                <option>Marketing Campaign</option>
+                <option>Product Launch</option>
+                <option>Infrastructure</option>
+                <option>Research & Development</option>
+                <option>Event Planning</option>
+                <option>Business Process</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Team Size</label>
+              <input type="number" id="p-team" placeholder="e.g. 8" min="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Deadline</label>
+              <input type="date" id="p-deadline" />
+            </div>
+            <div class="form-group">
+              <label>Budget (USD)</label>
+              <input type="text" id="p-budget" placeholder="e.g. 150,000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Main Goal</label>
+            <textarea id="p-goal" rows="3" placeholder="Describe the primary objective of this project..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="generateProjectPlan()">
+            <span class="btn-icon">✦</span> Generate Project Plan
+          </button>
+        </div>
+      </div>
+      <div class="output-panel">
+        <div id="planner-placeholder" class="output-placeholder">
+          <div class="placeholder-icon">🗂️</div>
+          <p>Your generated project plan will appear here.</p>
+        </div>
+        <div id="planner-output" class="output-card hidden">
+          <div class="output-toolbar">
+            <span class="output-label">Project Plan</span>
+            <div class="output-actions">
+              <button class="btn-tool" onclick="copyOutput('planner-text')">📋 Copy</button>
+              <button class="btn-tool" onclick="downloadOutput('planner-text', 'project-plan')">⬇ Download</button>
+            </div>
+          </div>
+          <div id="planner-text" class="output-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ STATUS REPORT PAGE ══════════════════ -->
+  <div id="page-status" class="page">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">AI Tool</div>
+        <h1 class="page-title">Status Report Generator</h1>
+        <p class="page-sub">Turn raw updates into a polished, stakeholder-ready weekly status report.</p>
+      </div>
+    </div>
+    <div class="container two-col">
+      <div class="form-panel">
+        <div class="card">
+          <h2 class="card-title">Weekly Update</h2>
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" id="s-name" placeholder="e.g. Customer Portal Redesign" />
+          </div>
+          <div class="form-group">
+            <label>Completed Tasks</label>
+            <textarea id="s-completed" rows="3" placeholder="List what was completed this week..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>In-Progress Tasks</label>
+            <textarea id="s-inprogress" rows="3" placeholder="List work currently in progress..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Blockers / Risks</label>
+            <textarea id="s-blockers" rows="2" placeholder="Any blockers, dependencies, or risks..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Next Week's Plan</label>
+            <textarea id="s-nextweek" rows="3" placeholder="What is planned for next week..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Overall Progress <span id="progress-val">50%</span></label>
+            <input type="range" id="s-progress" min="0" max="100" value="50" oninput="document.getElementById('progress-val').textContent=this.value+'%'" class="range-input" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="generateStatusReport()">
+            <span class="btn-icon">✦</span> Generate Status Report
+          </button>
+        </div>
+      </div>
+      <div class="output-panel">
+        <div id="status-placeholder" class="output-placeholder">
+          <div class="placeholder-icon">📊</div>
+          <p>Your generated status report will appear here.</p>
+        </div>
+        <div id="status-output" class="output-card hidden">
+          <div class="output-toolbar">
+            <span class="output-label">Status Report</span>
+            <div class="output-actions">
+              <button class="btn-tool" onclick="copyOutput('status-text')">📋 Copy</button>
+              <button class="btn-tool" onclick="downloadOutput('status-text', 'status-report')">⬇ Download</button>
+            </div>
+          </div>
+          <div id="status-text" class="output-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ RISK ASSESSMENT PAGE ══════════════════ -->
+  <div id="page-risk" class="page">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">AI Tool</div>
+        <h1 class="page-title">Risk Assessment</h1>
+        <p class="page-sub">Map and score your project risks before they become problems.</p>
+      </div>
+    </div>
+    <div class="container two-col">
+      <div class="form-panel">
+        <div class="card">
+          <h2 class="card-title">Risk Profile</h2>
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" id="r-name" placeholder="e.g. Customer Portal Redesign" />
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <select id="r-type">
+              <option value="">Select type...</option>
+              <option>Software Development</option>
+              <option>Marketing Campaign</option>
+              <option>Product Launch</option>
+              <option>Infrastructure</option>
+              <option>Research & Development</option>
+              <option>Event Planning</option>
+              <option>Business Process</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Team Size</label>
+              <input type="number" id="r-team" placeholder="e.g. 8" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Timeline (weeks)</label>
+              <input type="number" id="r-timeline" placeholder="e.g. 12" min="1" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Budget (USD)</label>
+            <input type="text" id="r-budget" placeholder="e.g. 150,000" />
+          </div>
+          <div class="form-group">
+            <label>Key Concerns</label>
+            <textarea id="r-concerns" rows="3" placeholder="Describe known concerns, dependencies, or constraints..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Technical Complexity</label>
+            <select id="r-complexity">
+              <option value="low">Low – familiar stack, clear requirements</option>
+              <option value="medium" selected>Medium – some unknowns</option>
+              <option value="high">High – new tech, unclear scope</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="generateRiskAssessment()">
+            <span class="btn-icon">✦</span> Generate Risk Assessment
+          </button>
+        </div>
+      </div>
+      <div class="output-panel">
+        <div id="risk-placeholder" class="output-placeholder">
+          <div class="placeholder-icon">⚠️</div>
+          <p>Your risk assessment will appear here.</p>
+        </div>
+        <div id="risk-output" class="output-card hidden">
+          <div class="output-toolbar">
+            <span class="output-label">Risk Assessment</span>
+            <div class="output-actions">
+              <button class="btn-tool" onclick="copyOutput('risk-text')">📋 Copy</button>
+              <button class="btn-tool" onclick="downloadOutput('risk-text', 'risk-assessment')">⬇ Download</button>
+            </div>
+          </div>
+          <div id="risk-text" class="output-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TIMESHEET TRACKER PAGE ══════════════════ -->
+  <div id="page-timesheet" class="page">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">Tracker</div>
+        <h1 class="page-title">Timesheet Tracker</h1>
+        <p class="page-sub">Log team hours, track project time, and export monthly reports — all stored in your browser.</p>
+      </div>
+    </div>
+
+    <div class="container ts-layout">
+
+      <!-- ── Entry Form ── -->
+      <div class="ts-form-col">
+        <div class="card">
+          <h2 class="card-title">Log Time Entry</h2>
+          <div class="form-group">
+            <label>Team Member Name</label>
+            <input type="text" id="ts-member" placeholder="e.g. Ali Hassan" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="ts-date" />
+            </div>
+            <div class="form-group">
+              <label>Hours Worked</label>
+              <input type="number" id="ts-hours" placeholder="e.g. 6" min="0.5" max="24" step="0.5" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" id="ts-project" placeholder="e.g. Mobile Banking App" />
+          </div>
+          <div class="form-group">
+            <label>Task Name</label>
+            <input type="text" id="ts-task" placeholder="e.g. API Integration" />
+          </div>
+          <div class="form-group">
+            <label>Work Description</label>
+            <textarea id="ts-desc" rows="3" placeholder="Brief description of work done..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="addTimesheetEntry()">
+            <span class="btn-icon">＋</span> Add Timesheet Entry
+          </button>
+        </div>
+
+        <!-- ── Filters ── -->
+        <div class="card" style="margin-top:1.25rem;">
+          <h2 class="card-title">Filter & Export</h2>
+          <div class="form-group">
+            <label>Filter by Month</label>
+            <input type="month" id="ts-filter-month" onchange="renderTimesheet()" />
+          </div>
+          <div class="form-group">
+            <label>Filter by Project</label>
+            <select id="ts-filter-project" onchange="renderTimesheet()">
+              <option value="">All Projects</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="clearFilters()">↺ Clear Filters</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Dashboard + Table ── -->
+      <div class="ts-main-col">
+
+        <!-- AI Summary -->
+        <div id="ts-summary-card" class="ts-ai-summary hidden">
+          <div class="ts-summary-icon">✦</div>
+          <div id="ts-summary-text" class="ts-summary-body"></div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="ts-stats-row" id="ts-stats-row">
+          <div class="ts-stat-card">
+            <span class="ts-stat-num" id="stat-total">0</span>
+            <span class="ts-stat-label">Total Hours (filtered)</span>
+          </div>
+          <div class="ts-stat-card">
+            <span class="ts-stat-num" id="stat-entries">0</span>
+            <span class="ts-stat-label">Entries</span>
+          </div>
+          <div class="ts-stat-card">
+            <span class="ts-stat-num" id="stat-members">0</span>
+            <span class="ts-stat-label">Team Members</span>
+          </div>
+          <div class="ts-stat-card">
+            <span class="ts-stat-num" id="stat-projects">0</span>
+            <span class="ts-stat-label">Projects</span>
+          </div>
+        </div>
+
+        <!-- Per-member & Per-project breakdown -->
+        <div class="ts-breakdown-row">
+          <div class="card ts-breakdown-card">
+            <h3 class="ts-breakdown-title">⏱ Hours per Team Member</h3>
+            <div id="ts-by-member"></div>
+          </div>
+          <div class="card ts-breakdown-card">
+            <h3 class="ts-breakdown-title">📁 Hours per Project</h3>
+            <div id="ts-by-project"></div>
+          </div>
+        </div>
+
+        <!-- Timesheet Table -->
+        <div class="card ts-table-card">
+          <div class="ts-table-header">
+            <h3 class="ts-breakdown-title" style="margin:0">📋 Timesheet Entries</h3>
+          </div>
+          <div class="ts-table-wrap">
+            <table class="ts-table" id="ts-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Team Member</th>
+                  <th>Project</th>
+                  <th>Task</th>
+                  <th>Hours</th>
+                  <th>Description</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ts-tbody"></tbody>
+            </table>
+            <div id="ts-empty" class="ts-empty hidden">
+              <div style="font-size:2rem;margin-bottom:.75rem;">🕐</div>
+              <p>No timesheet entries yet. Log your first entry using the form.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ ABOUT PAGE ══════════════════ -->
+  <div id="page-about" class="page">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">About PM Genius</div>
+        <h1 class="page-title">Built for the way PMs actually work</h1>
+        <p class="page-sub">No fluff, no friction — just fast, structured outputs when you need them.</p>
+      </div>
+    </div>
+    <div class="container about-container">
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">⚡</div>
+          <h3>Instant outputs</h3>
+          <p>All generation happens in your browser with zero server round-trips. Your data stays on your device.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🔒</div>
+          <h3>100% private</h3>
+          <p>No accounts, no data collection, no tracking. Close the tab and everything is gone.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">📱</div>
+          <h3>Works everywhere</h3>
+          <p>Responsive design that works on desktop, tablet, and mobile — and offline too.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🐍</div>
+          <h3>Simple to run locally</h3>
+          <p>One Python command spins up a local server. No installation, no config, no dependencies beyond Python.</p>
+        </div>
+      </div>
+
+      <div class="card about-usage">
+        <h2 class="card-title">Running PM Genius locally</h2>
+        <p>Start the local server with one command:</p>
+        <div class="code-block">
+          <code>python server.py</code>
+          <button class="btn-tool" onclick="navigator.clipboard.writeText('python server.py')">📋 Copy</button>
+        </div>
+        <p>Then open your browser and go to:</p>
+        <div class="code-block">
+          <code>http://localhost:8080</code>
+        </div>
+        <p style="margin-top:1rem; color: var(--text-muted); font-size:0.9rem;">Python 3.x is required. No external packages needed — <code style="font-size:0.85rem;">http.server</code> is part of the standard library.</p>
+      </div>
+
+      <div class="card about-usage">
+        <h2 class="card-title">What's included</h2>
+        <div class="file-list">
+          <div class="file-item"><span class="file-icon">📄</span><span class="file-name">index.html</span><span class="file-desc">All pages and sections — single-page app</span></div>
+          <div class="file-item"><span class="file-icon">🎨</span><span class="file-name">style.css</span><span class="file-desc">Full responsive stylesheet with design system</span></div>
+          <div class="file-item"><span class="file-icon">⚙️</span><span class="file-name">script.js</span><span class="file-desc">All AI generation logic and UI interactions</span></div>
+          <div class="file-item"><span class="file-icon">🐍</span><span class="file-name">server.py</span><span class="file-desc">Tiny Python server for local development</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden">✓ Copied to clipboard</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">◆</span> PM Genius
+      </div>
+      <p class="footer-text">AI Project Planner & Status Reporter — runs entirely in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
